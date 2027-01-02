@@ -1,3 +1,4 @@
+
 name: Build PS4 Explorer
 
 on:
@@ -25,15 +26,25 @@ jobs:
           repository: OpenOrbis/create-fself
           path: create-fself
 
+      - name: Download create-gp4
+        uses: actions/checkout@v4
+        with:
+          repository: OpenOrbis/create-gp4
+          path: create-gp4
+
+      - name: Build create-gp4 tool
+        run: |
+          mkdir -p "$OO_PS4_TOOLCHAIN/bin/linux"
+          cd create-gp4
+          go build -o "$OO_PS4_TOOLCHAIN/bin/linux/create-gp4" .
+
       - name: Build PS4 Explorer
         run: make
 
       - name: Check packaging tools
-        run: find "$OO_PS4_TOOLCHAIN" -iname '*PkgTool*' -o -iname '*create-gp4*'
-      - name: Check GP4 tool
         run: |
-          command -v create-gp4 || true
-          find "$OO_PS4_TOOLCHAIN" -type f -name 'create-gp4' -print
+          find "$OO_PS4_TOOLCHAIN" \( -iname '*PkgTool*' -o -iname '*create-gp4*' \) -print
+
       - name: Build create-fself tool
         working-directory: create-fself/cmd/create-fself
         run: |
@@ -50,7 +61,9 @@ jobs:
             --paid=0x3800000000000011
 
       - name: Verify output
-        run: test -s build/eboot.bin
+        run: |
+          test -s build/PS4Explorer.elf
+          test -s build/eboot.bin
 
       - name: Upload files
         uses: actions/upload-artifact@v4
