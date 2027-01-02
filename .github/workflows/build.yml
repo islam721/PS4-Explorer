@@ -6,8 +6,10 @@ on:
 jobs:
   build:
     runs-on: ubuntu-22.04
-    container:
+
+        container:
       image: openorbisofficial/toolchain:v0.5.1
+      options: --user root
 
     steps:
       - name: Download project
