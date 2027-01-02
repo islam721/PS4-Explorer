@@ -11,8 +11,13 @@ jobs:
       - name: Download project
         uses: actions/checkout@v4
 
-      - name: Prepare OpenOrbis
+      - name: Setup OpenOrbis
         uses: OpenOrbis/toolchain-action@main
         with:
           version: v0.5.1
-          command: echo "Toolchain ready"
+
+      - name: Check project files
+        run: |
+          echo "Checking PS4 Explorer files..."
+          ls -la
+          ls -la src
