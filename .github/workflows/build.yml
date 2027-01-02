@@ -24,11 +24,24 @@ jobs:
       - name: Build PS4 Explorer
         run: make
 
-      - name: Verify output
+      - name: Verify ELF
         run: test -f build/PS4Explorer.elf
 
-      - name: Upload ELF
+      - name: Create eboot.bin
+        run: |
+          "$OO_PS4_TOOLCHAIN/bin/linux/create-fself" \
+            -in=build/PS4Explorer.elf \
+            -out=build/PS4Explorer.oelf \
+            --eboot "build/eboot.bin" \
+            --paid 0x3800000000000011
+
+      - name: Verify eboot
+        run: test -f build/eboot.bin
+
+      - name: Upload files
         uses: actions/upload-artifact@v4
         with:
-          name: PS4Explorer-ELF
-          path: build/PS4Explorer.elf
+          name: PS4Explorer-Build
+          path: |
+            build/PS4Explorer.elf
+            build/eboot.bin
