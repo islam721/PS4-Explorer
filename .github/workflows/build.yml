@@ -34,9 +34,8 @@ jobs:
       - name: Build create-gp4 tool
         run: |
           mkdir -p "$OO_PS4_TOOLCHAIN/bin/linux"
-          find create-gp4 -type f -name '*.go'
           cd create-gp4
-          go build -o "$OO_PS4_TOOLCHAIN/bin/linux/create-gp4" main.go
+          GO111MODULE=off go build -o "$OO_PS4_TOOLCHAIN/bin/linux/create-gp4" ./cmd/create-gp4 
       
 
       - name: Build PS4 Explorer
