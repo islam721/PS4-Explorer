@@ -27,11 +27,10 @@ jobs:
 
       - name: Build PS4 Explorer
         run: make
-            - name: Check packaging tools
-        run: find $OO_PS4_TOOLCHAIN -iname '*PkgTool*' -o -iname '*create-gp4*'
-        
-          echo "Checking OpenOrbis packaging tools"
-          find "$OO_PS4_TOOLCHAIN" -iname '*PkgTool*' -o -iname '*creat
+
+      - name: Check packaging tools
+        run: find "$OO_PS4_TOOLCHAIN" -iname '*PkgTool*' -o -iname '*create-gp4*'
+
       - name: Build create-fself tool
         working-directory: create-fself/cmd/create-fself
         run: |
