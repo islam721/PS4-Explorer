@@ -44,7 +44,10 @@ jobs:
       - name: Check packaging tools
         run: |
           find "$OO_PS4_TOOLCHAIN" \( -iname '*PkgTool*' -o -iname '*create-gp4*' \) -print
-
+      - name: Check PkgTool
+        run: |
+          dotnet --info
+          "$OO_PS4_TOOLCHAIN/bin/linux/PkgTool.Core" --help
       - name: Build create-fself tool
         working-directory: create-fself/cmd/create-fself
         run: |
