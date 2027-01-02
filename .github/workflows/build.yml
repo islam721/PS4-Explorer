@@ -16,8 +16,19 @@ jobs:
 
       - name: Check toolchain
         run: |
-          echo "OpenOrbis is ready"
-          echo "$OO_PS4_TOOLCHAIN"
+          echo "Toolchain: $OO_PS4_TOOLCHAIN"
+          clang++ --version
+          ld.lld --version
           make --version
-          ls -la
-          ls -la src
+
+      - name: Build PS4 Explorer
+        run: make
+
+      - name: Verify output
+        run: test -f build/PS4Explorer.elf
+
+      - name: Upload ELF
+        uses: actions/upload-artifact@v4
+        with:
+          name: PS4Explorer-ELF
+          path: build/PS4Explorer.elf
