@@ -14,29 +14,37 @@ jobs:
       - name: Download project
         uses: actions/checkout@v4
 
-      - name: Check toolchain
-        run: |
-          echo "Toolchain: $OO_PS4_TOOLCHAIN"
-          clang++ --version
-          ld.lld --version
-          make --version
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.23'
+
+      - name: Download create-fself
+        uses: actions/checkout@v4
+        with:
+          repository: OpenOrbis/create-fself
+          path: create-fself
 
       - name: Build PS4 Explorer
         run: make
 
-      - name: Verify ELF
-        run: test -f build/PS4Explorer.elf
+      - name: Build create-fself tool
+        working-directory: create-fself/cmd/create-fself
+        run: |
+          mkdir -p "$OO_PS4_TOOLCHAIN/bin/linux"
+          go build -modfile=go-linux.mod \
+            -o "$OO_PS4_TOOLCHAIN/bin/linux/create-fself"
 
       - name: Create eboot.bin
         run: |
           "$OO_PS4_TOOLCHAIN/bin/linux/create-fself" \
             -in=build/PS4Explorer.elf \
-            -out=build/PS4Explorer.oelf \
-            --eboot "build/eboot.bin" \
-            --paid 0x3800000000000011
+            --out=build/PS4Explorer.oelf \
+            --eboot=build/eboot.bin \
+            --paid=0x3800000000000011
 
-      - name: Verify eboot
-        run: test -f build/eboot.bin
+      - name: Verify output
+        run: test -s build/eboot.bin
 
       - name: Upload files
         uses: actions/upload-artifact@v4
