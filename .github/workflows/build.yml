@@ -6,18 +6,17 @@ on:
 jobs:
   build:
     runs-on: ubuntu-22.04
+    container:
+      image: openorbisofficial/toolchain:v0.5.1
 
     steps:
       - name: Download project
         uses: actions/checkout@v4
 
-      - name: Setup OpenOrbis
-        uses: OpenOrbis/toolchain-action@main
-        with:
-          version: v0.5.1
-
-      - name: Check project files
+      - name: Check toolchain
         run: |
-          echo "Checking PS4 Explorer files..."
+          echo "OpenOrbis is ready"
+          echo "$OO_PS4_TOOLCHAIN"
+          make --version
           ls -la
           ls -la src
