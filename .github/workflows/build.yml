@@ -30,7 +30,10 @@ jobs:
 
       - name: Check packaging tools
         run: find "$OO_PS4_TOOLCHAIN" -iname '*PkgTool*' -o -iname '*create-gp4*'
-
+      - name: Check GP4 tool
+        run: |
+          command -v create-gp4 || true
+          find "$OO_PS4_TOOLCHAIN" -type f -name 'create-gp4' -print
       - name: Build create-fself tool
         working-directory: create-fself/cmd/create-fself
         run: |
